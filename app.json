@@ -1,25 +1,80 @@
 {
   "expo": {
-    "name": "sckoolsuite-parent-app",
+    "name": "SckoolSuite",
     "slug": "sckoolsuite-parent-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
+    "scheme": "sckoolsuite",
+    "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sckoolsuite.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "SckoolSuite needs camera access to scan school QR codes for connecting to your school.",
+        "NSMicrophoneUsageDescription": "SckoolSuite does not use the microphone, but it may be required by the camera library.",
+        "NSPhotoLibraryUsageDescription": "SckoolSuite needs photo library access to upload profile avatars for your children."
+      }
     },
     "android": {
+      "package": "com.sckoolsuite.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B1F4D",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-splash-screen",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow SckoolSuite to access your camera to scan school QR codes.",
+          "microphonePermission": "Allow SckoolSuite to access your microphone.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#0B1F4D"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow SckoolSuite to access your photos to upload profile pictures.",
+          "cameraPermission": "Allow SckoolSuite to access your camera to take profile pictures."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": ""
+      },
+      "registryBaseUrl": "https://registry.sckoolsuite.com",
+      "pushRelayUrl": "https://push.sckoolsuite.com"
     }
   }
 }
