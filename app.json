@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "SckoolSuite",
-    "slug": "sckoolsuite-parent-app",
+    "slug": "sckool-suite-parent-apps",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -30,7 +30,8 @@
         "android.permission.CAMERA",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.POST_NOTIFICATIONS"
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -71,10 +72,12 @@
     },
     "extra": {
       "eas": {
-        "projectId": ""
+        "projectId": "fa6d4e12-e807-472f-a45c-960f2c85d225"
       },
       "registryBaseUrl": "https://registry.sckoolsuite.com",
-      "pushRelayUrl": "https://push.sckoolsuite.com"
-    }
+      "pushRelayUrl": "https://push.sckoolsuite.com",
+      "router": {}
+    },
+    "owner": "avario-digitals"
   }
 }
