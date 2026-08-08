@@ -83,7 +83,7 @@ export default function ChangeRequestsScreen() {
       <ChangeRequestModal
         visible={showModal}
         onClose={() => setShowModal(false)}
-        onSubmit={(data) => submitMut.mutate(data)}
+        onSubmit={(data: any) => submitMut.mutate(data)}
         loading={submitMut.isPending}
       />
     </SafeAreaView>

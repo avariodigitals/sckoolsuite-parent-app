@@ -3,7 +3,8 @@
  * with the SckoolSuite theme applied.
  */
 
-import { ActivityIndicator, Pressable, Text, View, type ViewStyle, type TextStyle } from "react-native";
+import { ActivityIndicator, Pressable, Text, View, type ViewStyle, type TextStyle, type TextProps } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { Colors, Spacing, Radius, Typography, FontWeight, Shadows } from "@/constants/theme";
 import type { ReactNode } from "react";
 
@@ -48,6 +49,7 @@ interface ButtonProps {
   size?: "sm" | "md" | "lg";
   style?: ViewStyle;
   fullWidth?: boolean;
+  icon?: keyof typeof Ionicons.glyphMap;
 }
 
 export function Button({
@@ -59,6 +61,7 @@ export function Button({
   size = "md",
   style,
   fullWidth,
+  icon,
 }: ButtonProps) {
   const variantStyles: Record<string, ViewStyle> = {
     primary: { backgroundColor: Colors.primary },
@@ -112,6 +115,7 @@ export function Button({
       ]}
     >
       {loading && <ActivityIndicator size="small" color={labelStyles[variant].color} />}
+      {!loading && icon && <Ionicons name={icon} size={labelSize[size] + 2} color={labelStyles[variant].color} />}
       <Text
         style={[
           { fontSize: labelSize[size], fontWeight: FontWeight.semibold },
@@ -142,23 +146,23 @@ export function Title({ children, style }: { children: ReactNode; style?: TextSt
   );
 }
 
-export function BodyText({ children, style }: { children: ReactNode; style?: TextStyle }) {
+export function BodyText({ children, style, ...rest }: { children: ReactNode; style?: TextStyle } & TextProps) {
   return (
-    <Text style={{ fontSize: Typography.body, color: Colors.text, ...style }}>{children}</Text>
+    <Text style={{ fontSize: Typography.body, color: Colors.text, ...style }} {...rest}>{children}</Text>
   );
 }
 
-export function Caption({ children, style }: { children: ReactNode; style?: TextStyle }) {
+export function Caption({ children, style, ...rest }: { children: ReactNode; style?: TextStyle } & TextProps) {
   return (
-    <Text style={{ fontSize: Typography.caption, color: Colors.textSecondary, ...style }}>
+    <Text style={{ fontSize: Typography.caption, color: Colors.textSecondary, ...style }} {...rest}>
       {children}
     </Text>
   );
 }
 
-export function Muted({ children, style }: { children: ReactNode; style?: TextStyle }) {
+export function Muted({ children, style, ...rest }: { children: ReactNode; style?: TextStyle } & TextProps) {
   return (
-    <Text style={{ fontSize: Typography.sm, color: Colors.textMuted, ...style }}>{children}</Text>
+    <Text style={{ fontSize: Typography.sm, color: Colors.textMuted, ...style }} {...rest}>{children}</Text>
   );
 }
 

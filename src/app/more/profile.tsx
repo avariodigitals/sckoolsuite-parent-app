@@ -105,17 +105,17 @@ export default function ProfileScreen() {
         {editing ? (
           <Card>
             <Text style={styles.sectionLabel}>Contact Information</Text>
-            <FormField label="Email" value={form.email} onChangeText={(v) => setForm({ ...form, email: v })} />
-            <FormField label="Phone" value={form.phone} onChangeText={(v) => setForm({ ...form, phone: v })} keyboardType="phone-pad" />
-            <FormField label="Address" value={form.address} onChangeText={(v) => setForm({ ...form, address: v })} multiline />
-            <FormField label="Emergency Contact" value={form.emergencyContact} onChangeText={(v) => setForm({ ...form, emergencyContact: v })} />
+            <FormField label="Email" value={form.email} onChangeText={(v: string) => setForm({ ...form, email: v })} />
+            <FormField label="Phone" value={form.phone} onChangeText={(v: string) => setForm({ ...form, phone: v })} keyboardType="phone-pad" />
+            <FormField label="Address" value={form.address} onChangeText={(v: string) => setForm({ ...form, address: v })} multiline />
+            <FormField label="Emergency Contact" value={form.emergencyContact} onChangeText={(v: string) => setForm({ ...form, emergencyContact: v })} />
             <Divider />
             <Text style={styles.sectionLabel}>Employment</Text>
-            <FormField label="Title" value={form.title} onChangeText={(v) => setForm({ ...form, title: v })} />
-            <FormField label="Occupation" value={form.occupation} onChangeText={(v) => setForm({ ...form, occupation: v })} />
-            <FormField label="Employer" value={form.employerName} onChangeText={(v) => setForm({ ...form, employerName: v })} />
-            <FormField label="Work Address" value={form.workAddress} onChangeText={(v) => setForm({ ...form, workAddress: v })} multiline />
-            <FormField label="Work Phone" value={form.workPhone} onChangeText={(v) => setForm({ ...form, workPhone: v })} keyboardType="phone-pad" />
+            <FormField label="Title" value={form.title} onChangeText={(v: string) => setForm({ ...form, title: v })} />
+            <FormField label="Occupation" value={form.occupation} onChangeText={(v: string) => setForm({ ...form, occupation: v })} />
+            <FormField label="Employer" value={form.employerName} onChangeText={(v: string) => setForm({ ...form, employerName: v })} />
+            <FormField label="Work Address" value={form.workAddress} onChangeText={(v: string) => setForm({ ...form, workAddress: v })} multiline />
+            <FormField label="Work Phone" value={form.workPhone} onChangeText={(v: string) => setForm({ ...form, workPhone: v })} keyboardType="phone-pad" />
             <Button label="Save Changes" onPress={handleSave} loading={saveMut.isPending} fullWidth size="lg" style={{ marginTop: Spacing.lg }} />
           </Card>
         ) : (

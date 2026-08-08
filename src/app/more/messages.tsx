@@ -76,7 +76,7 @@ export default function MessagesScreen() {
       <ComposeModal
         visible={showCompose}
         onClose={() => setShowCompose(false)}
-        onSubmit={(data) => sendMut.mutate(data)}
+        onSubmit={(data: any) => sendMut.mutate(data)}
         loading={sendMut.isPending}
       />
     </SafeAreaView>

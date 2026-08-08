@@ -37,7 +37,7 @@ export default function SurveysScreen() {
       <SurveyDetail
         survey={activeSurvey}
         onBack={() => setActiveSurvey(null)}
-        onSubmit={(responses) => respondMut.mutate({ id: activeSurvey.id, responses })}
+        onSubmit={(responses: any) => respondMut.mutate({ id: activeSurvey.id, responses })}
         loading={respondMut.isPending}
       />
     );

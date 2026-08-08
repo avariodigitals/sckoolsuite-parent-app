@@ -280,7 +280,7 @@ function TokenCard({ token }: { token: any }) {
   const isExpired = token.status === "EXPIRED";
 
   return (
-    <Card style={[styles.tokenCard, !isActive && styles.tokenCardInactive]}>
+    <Card style={[styles.tokenCard, !isActive ? styles.tokenCardInactive : {}]}>
       <View style={styles.tokenHeader}>
         <Text style={styles.tokenCode}>{token.token}</Text>
         <Badge

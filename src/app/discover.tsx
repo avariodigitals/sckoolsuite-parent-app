@@ -223,9 +223,9 @@ function QrScanner({
   return (
     <View style={styles.cameraContainer}>
       <CameraView
-        style={StyleSheet.absoluteFillObject}
+        style={StyleSheet.absoluteFill}
         facing="back"
-        barcodeScannerEnabled
+        {...({ barcodeScannerEnabled: true } as any)}
         onBarcodeScanned={scanned ? undefined : ({ data }) => {
           setScanned(true);
           // QR data may be a URL or a deep link

@@ -80,7 +80,7 @@ export default function ComplaintsScreen() {
       <ComplaintModal
         visible={showCompose}
         onClose={() => setShowCompose(false)}
-        onSubmit={(data) => submitMut.mutate(data)}
+        onSubmit={(data: any) => submitMut.mutate(data)}
         loading={submitMut.isPending}
       />
     </SafeAreaView>

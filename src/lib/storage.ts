@@ -86,12 +86,10 @@ export const appStorage = {
   },
 
   async clearAll(): Promise<void> {
-    await AsyncStorage.multiRemove([
-      STORAGE_KEYS.SCHOOL_BASE_URL,
-      STORAGE_KEYS.SCHOOL_INFO,
-      STORAGE_KEYS.ACTIVE_CHILD_ID,
-      STORAGE_KEYS.PUSH_TOKEN,
-    ]);
+    await AsyncStorage.removeItem(STORAGE_KEYS.SCHOOL_BASE_URL);
+    await AsyncStorage.removeItem(STORAGE_KEYS.SCHOOL_INFO);
+    await AsyncStorage.removeItem(STORAGE_KEYS.ACTIVE_CHILD_ID);
+    await AsyncStorage.removeItem(STORAGE_KEYS.PUSH_TOKEN);
     await secureStorage.clearToken();
   },
 };
