@@ -14,7 +14,8 @@
       "infoPlist": {
         "NSCameraUsageDescription": "SckoolSuite needs camera access to scan school QR codes for connecting to your school.",
         "NSMicrophoneUsageDescription": "SckoolSuite does not use the microphone, but it may be required by the camera library.",
-        "NSPhotoLibraryUsageDescription": "SckoolSuite needs photo library access to upload profile avatars for your children."
+        "NSPhotoLibraryUsageDescription": "SckoolSuite needs photo library access to upload profile avatars for your children.",
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
