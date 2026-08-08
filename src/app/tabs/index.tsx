@@ -48,9 +48,9 @@ const QUICK_ACTIONS: QuickAction[] = [
   { label: "Bills", icon: "receipt-outline", color: "#F59E0B", route: "/tabs/finance" },
   { label: "Bookshop", icon: "book-outline", color: "#10B981", route: "/tabs/finance" },
   { label: "SafePickup", icon: "shield-checkmark-outline", color: "#8B5CF6", route: "/tabs/safepickup" },
-  { label: "Messages", icon: "chatbubbles-outline", color: "#EC4899", route: "/more/messages" },
+  { label: "Messages", icon: "chatbubbles-outline", color: "#EC4899", route: "/tabs/more/messages" },
   { label: "Results", icon: "school-outline", color: "#EF4444", route: "/tabs/academics" },
-  { label: "Calendar", icon: "calendar-number-outline", color: "#14B8A6", route: "/more/calendar" },
+  { label: "Calendar", icon: "calendar-number-outline", color: "#14B8A6", route: "/tabs/more/calendar" },
 ];
 
 function getGreeting(): string {
@@ -129,7 +129,7 @@ export default function HomeScreen() {
         {/* Recent messages */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Recent Messages</Text>
-          <Pressable onPress={() => router.push("/more/messages" as any)}>
+          <Pressable onPress={() => router.push("/tabs/more/messages" as any)}>
             <Text style={styles.seeAll}>See All</Text>
           </Pressable>
         </View>

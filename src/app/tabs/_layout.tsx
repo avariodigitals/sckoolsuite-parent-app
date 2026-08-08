@@ -77,6 +77,13 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="more-stack"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
     </Tabs>
   );
 }

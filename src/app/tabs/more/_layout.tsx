@@ -1,5 +1,6 @@
 /**
  * More layout — stack navigator for secondary screens.
+ * The index (menu) screen has no header; sub-screens get the standard header.
  */
 
 import { Stack } from "expo-router";
@@ -16,6 +17,8 @@ export default function MoreLayout() {
         headerShadowVisible: false,
         contentStyle: { backgroundColor: Colors.background },
       }}
-    />
+    >
+      <Stack.Screen name="index" options={{ headerShown: false }} />
+    </Stack>
   );
 }

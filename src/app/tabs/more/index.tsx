@@ -56,13 +56,13 @@ export default function MoreScreen() {
   }
 
   const menuItems = [
-    { icon: "mail-outline" as const, title: "Messages", route: "/more/messages", color: Colors.info },
-    { icon: "chatbubbles-outline" as const, title: "Complaints", route: "/more/complaints", color: Colors.warning },
-    { icon: "create-outline" as const, title: "Change Requests", route: "/more/change-requests", color: Colors.accent },
-    { icon: "document-text-outline" as const, title: "Documents", route: "/more/documents", color: Colors.success },
-    { icon: "bar-chart-outline" as const, title: "Surveys", route: "/more/surveys", color: Colors.primary },
-    { icon: "calendar-outline" as const, title: "Calendar", route: "/more/calendar", color: Colors.danger },
-    { icon: "person-outline" as const, title: "Profile", route: "/more/profile", color: Colors.textSecondary },
+    { icon: "mail-outline" as const, title: "Messages", route: "/tabs/more/messages", color: Colors.info },
+    { icon: "chatbubbles-outline" as const, title: "Complaints", route: "/tabs/more/complaints", color: Colors.warning },
+    { icon: "create-outline" as const, title: "Change Requests", route: "/tabs/more/change-requests", color: Colors.accent },
+    { icon: "document-text-outline" as const, title: "Documents", route: "/tabs/more/documents", color: Colors.success },
+    { icon: "bar-chart-outline" as const, title: "Surveys", route: "/tabs/more/surveys", color: Colors.primary },
+    { icon: "calendar-outline" as const, title: "Calendar", route: "/tabs/more/calendar", color: Colors.danger },
+    { icon: "person-outline" as const, title: "Profile", route: "/tabs/more/profile", color: Colors.textSecondary },
   ];
 
   return (
